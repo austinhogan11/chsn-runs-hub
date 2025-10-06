@@ -1,73 +1,51 @@
-# React + TypeScript + Vite
+# CHSN Runs Hub
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Minimal runs hub with Supabase Auth (Google). Users sign in and land on a placeholder Dashboard. Next steps are adding weekly mileage and run management.
 
-Currently, two official plugins are available:
+## Quick start
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+1) Install deps
 
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```
+npm i
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+2) Configure environment
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+- Copy `.env.example` → `.env.local` and set your values:
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
 ```
+VITE_SUPABASE_URL=https://YOUR-PROJECT-REF.supabase.co
+VITE_SUPABASE_ANON_KEY=YOUR-ANON-KEY
+```
+
+3) Run dev server
+
+```
+npm run dev
+```
+
+Open http://localhost:5173 and click “Continue with Google”. After login you’ll see the Dashboard and your email in the header. Use “Sign out” to end the session.
+
+## Auth flow
+
+- Login page calls `supabase.auth.signInWithOAuth({ provider: 'google' })`.
+- Supabase stores the session in localStorage.
+- `AuthProvider` watches auth state and exposes `{ user, session, loading }`.
+- `App.tsx` renders `<Dashboard />` when `user` exists, else `<Login />`.
+
+## Project structure
+
+- `src/lib/supabaseClient.ts` – Supabase client
+- `src/auth/AuthProvider.tsx` – session provider + `useAuth()` hook
+- `src/pages/Login.tsx` – styled login screen
+- `src/pages/Dashboard.tsx` – default landing page after login
+
+## Supabase migrations (optional)
+
+SQL files live under `supabase/migrations`. Apply with the Supabase CLI if you’re managing DB schema in this repo.
+
+## Notes
+
+- Do not commit real API keys. Use `.env.local` (gitignored). Rotate any keys that were previously committed.
+- Styling uses Tailwind utility classes from the Vite template.
