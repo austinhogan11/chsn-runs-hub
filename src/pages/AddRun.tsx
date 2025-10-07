@@ -37,10 +37,6 @@ export default function AddRun() {
         <h1 className="login-heading">CHSN Runs Hub</h1>
         <div className="login-glow" />
         <div className="login-card">
-          <div className="actions" style={{justifyContent:'space-between', marginBottom:8, width:'100%'}}>
-            <span></span>
-            <Link to="/dashboard" className="secondary-btn">Go to Dashboard →</Link>
-          </div>
           <div
             className={`dropzone center ${dragOver ? 'dragover' : ''}`}
             onDragOver={(e) => { e.preventDefault(); setDragOver(true) }}
@@ -108,4 +104,3 @@ export default function AddRun() {
     </div>
   )
 }
-
