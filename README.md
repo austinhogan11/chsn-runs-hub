@@ -1,6 +1,6 @@
 # CHSN Runs Hub
 
-Minimal runs hub with Supabase Auth (Google). Users sign in and land on a placeholder Dashboard. Next steps are adding weekly mileage and run management.
+Centralized running data hub with Supabase Auth (Google). Sign in, add runs (manual or GPX), and view dashboards (coming next).
 
 ## Quick start
 
@@ -25,7 +25,7 @@ VITE_SUPABASE_ANON_KEY=YOUR-ANON-KEY
 npm run dev
 ```
 
-Open http://localhost:5173 and click “Continue with Google”. After login you’ll see the Dashboard and your email in the header. Use “Sign out” to end the session.
+Open http://localhost:5173 and click “Continue with Google”. After login you land on `/add` (Add Run). Use the glass nav pill at the bottom to switch between pages.
 
 ## Auth flow
 
@@ -38,14 +38,30 @@ Open http://localhost:5173 and click “Continue with Google”. After login you
 
 - `src/lib/supabaseClient.ts` – Supabase client
 - `src/auth/AuthProvider.tsx` – session provider + `useAuth()` hook
-- `src/pages/Login.tsx` – styled login screen
-- `src/pages/Dashboard.tsx` – default landing page after login
+- `src/nav/NavContext.tsx` – exposes `{index, direction}` for transitions
+- `src/components/NavPill.tsx` – glass pill navigation (Add / Logs / Calc)
+- `src/components/PageSlide.tsx` – crossfade-only page transition
+- `src/pages/Login.tsx` – login screen (Google OAuth)
+- `src/pages/AddRun.tsx` – add runs (drag & drop GPX + manual form)
+- `src/pages/Logs.tsx` – runs list placeholder (to be wired)
+- `src/pages/Calculator.tsx` – running calculator placeholder
+- `src/pages/Dashboard.tsx` – dashboard placeholder
 
-## Supabase migrations (optional)
+## Supabase schema (optional)
 
 SQL files live under `supabase/migrations`. Apply with the Supabase CLI if you’re managing DB schema in this repo.
 
 ## Notes
 
 - Do not commit real API keys. Use `.env.local` (gitignored). Rotate any keys that were previously committed.
-- Styling uses Tailwind utility classes from the Vite template.
+- Styling is custom CSS in `src/index.css` (glass + glow). No Tailwind required.
+  - Glass tokens: background blur, soft white fog, optional Miami glow on pages.
+  - Nav pill matches card style; active icon glows white.
+
+## Roadmap
+- Wire Supabase reads:
+  - `useRuns(filters)` for logs and weekly buckets
+  - `useRunsWeekly(period)` for trend card
+- Insert runs with RLS (manual save)
+- GPX upload to Storage + parsed summary insert
+- Charts (weekly bars + trend line)

@@ -1,3 +1,6 @@
+// Bottom, pill-shaped glass navigation used across protected pages.
+// Highlights the current route, dims others, and shows a small dot under
+// the active item. Icons are inline SVGs (no emojis) to match the theme.
 import { NavLink } from 'react-router-dom'
 import { useNav } from '../nav/NavContext'
 

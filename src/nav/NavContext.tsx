@@ -1,3 +1,5 @@
+// Simple nav context that maps routes to an index and computes a direction
+// (left/right/none). Used by the transition wrapper to choose animations.
 import { createContext, useContext, useEffect, useMemo, useRef, useState } from 'react'
 import { useLocation } from 'react-router-dom'
 
@@ -38,4 +40,3 @@ export function NavProvider({ children }: { children: React.ReactNode }) {
 export function useNav() {
   return useContext(Ctx)
 }
-

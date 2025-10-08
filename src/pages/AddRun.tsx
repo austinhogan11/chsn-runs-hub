@@ -1,4 +1,5 @@
-// Add Run screen (previous UI): drag & drop + manual entry
+// Add Run screen (original UI): drag & drop + manual entry. This screen will
+// later POST to Supabase (RLS-protected) and optionally upload GPX to Storage.
 import { useState, useRef } from 'react'
 import { supabase } from '../lib/supabaseClient'
 import { useAuth } from '../auth/AuthProvider'
